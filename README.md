@@ -1,8 +1,8 @@
+<div align="center">
+
 <h1 align="center">FedCausalWorld</h1>
 
-<p align="center">
-  <strong>When Do Causal World Models Help Modular LLM Agents</strong>
-</p>
+<h3 align="center">When Do Causal World Models Help Modular LLM Agents</h3>
 
 <p align="center">
   <a href="https://arxiv.org/abs/2610.00012"><img src="https://img.shields.io/badge/arXiv-2610.00012-b31b1b.svg" alt="arXiv:2610.00012"></a>
@@ -15,12 +15,14 @@
 </p>
 
 <p align="center">
-  <a href="#overview">Overview</a> |
-  <a href="#method">Method</a> |
-  <a href="#quick-start">Quick Start</a> |
-  <a href="#benchmarks">Benchmarks</a> |
-  <a href="#citation">Citation</a>
+  <a href="#-overview"><b>Overview</b></a> &nbsp;·&nbsp;
+  <a href="#-method"><b>Method</b></a> &nbsp;·&nbsp;
+  <a href="#-quick-start"><b>Quick Start</b></a> &nbsp;·&nbsp;
+  <a href="#-benchmarks"><b>Benchmarks</b></a> &nbsp;·&nbsp;
+  <a href="#-citation"><b>Citation</b></a>
 </p>
+
+</div>
 
 > **TL;DR.** FedCausalWorld studies whether multiple private clients can
 > compose a shared causal world model for tool-using LLM agents without
@@ -33,20 +35,20 @@
   <img src="figures/fig1_integrated_framework.png" width="92%" alt="FedCausalWorld integrated framework">
 </p>
 <p align="center">
-  <em>Figure 1. Local evidence supports interface validation, modular causal composition, and optional local control.</em>
+  <sub><em>Figure 1. Local evidence supports interface validation, modular causal composition, and optional local control.</em></sub>
 </p>
 
-## At A Glance
+## 📌 At A Glance
 
 | Artifact review question | Entry point |
-| --- | --- |
-| Research question | Can private clients compose a shared causal world model for tool-using agents without centralizing trajectories? |
-| Core method | FedCausalWorld validates local intervention-response structure and aggregates causal graph information for decentralized control. |
-| Included artifacts | Federated causal modules, tau-bench and ALFWorld experiments, baselines, and reproducibility notes. |
-| Fast validation | `python src/fed_causal/pipeline.py` or `bash scripts/reproduce.sh` for CPU-only checks. |
-| Paper-scale reproduction | tau-bench, ALFWorld, synthetic, and causal-control experiment scripts under `experiments/`. |
+| :-- | :-- |
+| **Research question** | Can private clients compose a shared causal world model for tool-using agents without centralizing trajectories? |
+| **Core method** | FedCausalWorld validates local intervention-response structure and aggregates causal graph information for decentralized control. |
+| **Included artifacts** | Federated causal modules, tau-bench and ALFWorld experiments, baselines, and reproducibility notes. |
+| **Fast validation** | `python src/fed_causal/pipeline.py` or `bash scripts/reproduce.sh` for CPU-only checks. |
+| **Paper-scale reproduction** | tau-bench, ALFWorld, synthetic, and causal-control experiment scripts under `experiments/`. |
 
-## Overview
+## 📖 Overview
 
 Modern tool-using agents operate over modular worlds: account systems,
 payment gateways, inventory modules, text environments, household simulators,
@@ -72,7 +74,7 @@ This repository contains:
 - Multi-seed reproducibility scripts for studying variance in hosted LLM-agent
   benchmarks.
 
-## Method
+## 🧩 Method
 
 FedCausalWorld separates graph aggregation from parameter averaging. Clients
 estimate local causal modules and intervention-response edges; the server
@@ -82,7 +84,7 @@ aggregates stable interface structure rather than raw data or model weights.
   <img src="figures/fig2_composition_control.png" width="92%" alt="Causal composition and optional local control">
 </p>
 <p align="center">
-  <em>Figure 2. Validated interfaces compose local mechanisms for downstream predictions; optional local control checks prerequisites, gates actions, and verifies residuals.</em>
+  <sub><em>Figure 2. Validated interfaces compose local mechanisms for downstream predictions; optional local control checks prerequisites, gates actions, and verifies residuals.</em></sub>
 </p>
 
 The core implementation in `src/fed_causal/pipeline.py` follows six steps:
@@ -101,7 +103,7 @@ The core implementation in `src/fed_causal/pipeline.py` follows six steps:
 6. **Decentralized causal control**: emit module-level upstream/downstream
    constraints for agent planning.
 
-## Empirical Takeaways
+## ✨ Empirical Takeaways
 
 The repository is designed to test when causal world-model information helps
 and when prescriptive control can be brittle. In tool environments with
@@ -109,7 +111,7 @@ explicit arguments, causal control can improve downstream decisions; in text
 environments where causal state is implicit, the same control signal can be
 less reliable.
 
-## Repository Structure
+## 📁 Repository Structure
 
 ```text
 fedcausalworld/
@@ -144,7 +146,7 @@ fedcausalworld/
     └── reproduce.sh
 ```
 
-## Installation
+## 💻 Installation
 
 Create a fresh Python 3.11 environment:
 
@@ -166,7 +168,7 @@ and download the `valid_unseen` data.
 The synthetic SCM experiments require only the dependencies in
 `requirements.txt`; they do not call an LLM endpoint.
 
-## API Configuration
+## 🔑 API Configuration
 
 Agentic experiments use an OpenAI-compatible chat-completions endpoint.
 Configure credentials in the environment:
@@ -180,7 +182,7 @@ export FED_CAUSAL_MODEL="gpt-5.4-mini"
 `OPENAI_API_KEY` and `OPENAI_BASE_URL` are accepted as fallbacks. Do not commit
 real credentials. Pricing constants are used only for run-level cost estimates.
 
-## Quick Start
+## 🚀 Quick Start
 
 Run the CPU-only synthetic/theory checks:
 
@@ -203,7 +205,7 @@ A lightweight pipeline smoke test is also available:
 python src/fed_causal/pipeline.py
 ```
 
-## Benchmarks
+## 📊 Benchmarks
 
 ### tau-bench Retail
 
@@ -236,10 +238,10 @@ python experiments/p12_alf_3seed_v2.py \
   --log_dir runs/p12_alfworld
 ```
 
-## Baselines
+## 🆚 Baselines
 
 | ID | Description |
-| --- | --- |
+| :-- | :-- |
 | `B2_GlobalSeqWM` | Global sequential world model without explicit causal structure. |
 | `B7d_AnnotatedNoFraming_NoInt` | Annotated dependency model without intervention validation. |
 | `B8d_AnnotatedNoFraming` / `B8_FedCausalCompose` | Full causal world-model framing with validated dependencies. |
@@ -247,7 +249,7 @@ python experiments/p12_alf_3seed_v2.py \
 | `B10_OracleCausalWM` | Oracle causal graph upper-bound baseline. |
 | `B11_CentralizedSeq` | Centralized full-sequence upper-bound baseline in the core library. |
 
-## Outputs
+## 📤 Outputs
 
 Experiment scripts write task-level and aggregate artifacts under the selected
 `--log_dir`:
@@ -261,7 +263,7 @@ Typical metrics include task success, transition exact match, module/event
 match rates, Wilson or bootstrap confidence intervals, token usage, and
 estimated cost.
 
-## Experiment Notes
+## 📋 Experiment Notes
 
 Hosted LLM endpoints and simulator agents may be non-deterministic even when
 temperature is fixed. For agentic experiments, report multiple seeds and keep
@@ -271,18 +273,18 @@ deterministic once the random seed is fixed.
 This repository does not redistribute tau-bench or ALFWorld data. Please
 install those benchmarks from their official sources.
 
-## Artifact Notes
+## 📦 Artifact Notes
 
 Reproduction notes are in [docs/ARTIFACT.md](docs/ARTIFACT.md): environment files, smoke checks, data boundaries, and paper-scale entry points.
 
-## Reproducibility Notes
+## 🔁 Reproducibility Notes
 
 - **Release.** Source code, configuration files, and runnable entry points are tracked here.
 - **Runs.** Start with the smoke or quick-start commands before full grids; record commit hash, Python version, model/backend identifiers, seeds, and command-line arguments.
 - **Data.** Large datasets, benchmark downloads, generated outputs, and API keys are not tracked. Use the data/configuration notes above to recreate or point to local copies.
 - **Reporting.** Keep raw run folders fixed for paper-scale runs and regenerate tables or figures from logged artifacts with the listed scripts.
 
-## Citation
+## 📝 Citation
 
 ```bibtex
 @misc{song2026causalworldmodels,
@@ -297,6 +299,6 @@ Reproduction notes are in [docs/ARTIFACT.md](docs/ARTIFACT.md): environment file
 }
 ```
 
-## License
+## 📜 License
 
 This project is released under the MIT License. See [LICENSE](LICENSE).
